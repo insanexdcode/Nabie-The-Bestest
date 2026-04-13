@@ -1,0 +1,154 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #6d28d9, #a855f7, #c084fc);
+    color: white;
+}
+
+/* pages */
+.page {
+    display: none;
+    min-height: 100vh;
+    padding: 40px;
+    text-align: center;
+}
+
+.page.active {
+    display: block;
+}
+
+/* card */
+.card {
+    max-width: 850px;
+    margin: auto;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px);
+    border-radius: 25px;
+    padding: 40px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+}
+
+/* text */
+p {
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+/* long message */
+.long-text {
+    text-align: left;
+    white-space: pre-line;
+}
+
+/* buttons */
+.btn {
+    margin-top: 25px;
+    padding: 12px 25px;
+    background: white;
+    color: #6d28d9;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* images box FIXED */
+.images {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.img-box {
+    width: 250px;
+    height: 250px;
+    border-radius: 20px;
+    overflow: hidden;
+    background: rgba(255,255,255,0.2);
+}
+
+.img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* SPOTIFY VN */
+.spotify {
+    margin-top: 20px;
+    background: #121212;
+    border-radius: 15px;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    text-align: left;
+}
+
+.spotify img {
+    width: 60px;
+    height: 60px;
+    border-radius: 10px;
+}
+
+.spotify-title {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.spotify-sub {
+    font-size: 13px;
+    opacity: 0.7;
+}
+
+/* VN TEXT */
+.vn-text {
+    margin-top: 10px;
+    font-size: 14px;
+    font-style: italic;
+    opacity: 0.9;
+}
+
+/* MUSIC BUTTON (ONLY PAGE 3) */
+.music-control {
+    margin-top: 20px;
+    display: inline-block;
+    padding: 10px 20px;
+    background: white;
+    color: #6d28d9;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* FLOATING HEARTS PAGE 3 */
+#page3 {
+    position: relative;
+    overflow: hidden;
+}
+
+.hearts {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.hearts span {
+    position: absolute;
+    bottom: -50px;
+    animation: floatUp 6s linear infinite;
+    font-size: 20px;
+}
+
+.hearts span:nth-child(1){left:10%;}
+.hearts span:nth-child(2){left:30%;animation-delay:1s;}
+.hearts span:nth-child(3){left:50%;animation-delay:2s;}
+.hearts span:nth-child(4){left:70%;animation-delay:1.5s;}
+.hearts span:nth-child(5){left:90%;animation-delay:3s;}
+
+@keyframes floatUp {
+    0% {transform: translateY(0); opacity:0;}
+    20% {opacity:1;}
+    100% {transform: translateY(-900px); opacity:0;}
+}

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You 💜</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+/* ================= PAGE 2 + 3 RETRO THEME ================= */
+#page2, #page3 {
+    background: linear-gradient(135deg, #2b1055, #7597de);
+    color: white;
+    font-family: "Courier New", monospace;
+}
+
+.card {
+    text-align: center;
+    padding: 20px;
+}
+
+/* images */
+.images {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.img-box img {
+    width: 160px;
+    border-radius: 8px;
+    border: 3px solid rgba(255,255,255,0.4);
+    box-shadow: 0 0 15px rgba(0,0,0,0.4);
+}
+
+/* LOVE TEXT */
+.love-text {
+    margin-top: 15px;
+    font-size: 22px;
+    font-weight: bold;
+    color: #ffb6ff;
+    text-shadow: 0 0 10px rgba(255, 182, 255, 0.6);
+    letter-spacing: 2px;
+}
+
+/* VN SIMPLE BOX */
+.vn-box {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 10px;
+    background: rgba(0,0,0,0.25);
+    border: 1px solid rgba(255,255,255,0.3);
+}
+
+.vn-title {
+    font-size: 16px;
+    margin-bottom: 5px;
+    color: #ffd6ff;
+}
+
+.vn-text {
+    margin-top: 8px;
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+/* BUTTON */
+.btn {
+    margin-top: 20px;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    background: black;
+    color: white;
+    cursor: pointer;
+}
+
+/* PAGE 3 LONG TEXT */
+.long-text {
+    line-height: 1.6;
+}
+
+/* MUSIC BUTTON */
+.music-control {
+    margin-top: 15px;
+    padding: 10px;
+    background: rgba(0,0,0,0.4);
+    border: 1px solid white;
+    border-radius: 8px;
+    cursor: pointer;
+    display: inline-block;
+}
+</style>
+
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+    <div class="card">
+
+        <h1>Hey Bitch💜</h1>
+
+        <p>
+            I just wanted to make something small for you. I know you are in so much pain baby. may this shitty little projrct help you. Get well soon. Chat do you know Nabie my bsf is so much strong. wanna see next page ? Lets see it together 💜
+        </p>
+
+        <p>
+            You matter more than you probably think ✨
+        </p>
+
+        <button class="btn" onclick="nextPage()">Next Page →</button>
+
+    </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+    <div class="card">
+
+        <h1>Memories 💜</h1>
+
+        <div class="images">
+            <div class="img-box">
+                <img src="image1.jpeg" alt="photo1">
+            </div>
+
+            <div class="img-box">
+                <img src="image2.jpeg" alt="photo2">
+            </div>
+        </div>
+
+        <div class="love-text">
+            THIS GIRL CHAT, WHY SHE IS SO CUTE, SHE HAVE A HOME IN INSANE'S HEART, I AM FEELING JEALOUS.
+        </div>
+
+        <!-- SIMPLE VN -->
+        <div class="vn-box">
+            <div class="vn-title">💜</div>
+
+            <audio controls>
+                <source src="voice.ogg" type="audio/mpeg">
+            </audio>
+
+            <div class="vn-text">
+                your voice feels like peace I didn’t know I needed 💜
+            </div>
+        </div>
+
+        <button class="btn" onclick="nextPage()">Next Page →</button>
+
+    </div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+    <div class="card">
+
+        <h1>For You 💜</h1>
+
+        <p class="long-text">
+My Bestiee, my pretty girl, my cutu potato, you know i dont know where to start this 
+but you are the person who dont even know how special they are, like trust me you means alot.
+
+Late night chats, Cute nabie k texts, supporting me evrytime, the version of yours which is only for insane,
+those pretty hairs, those pretty eyes, those pretty yaps, taking stands for me, enduring my stupidity everytime.
+
+IT MEANS ALOT, No matter wherever you are, There is a home called "Bestfriends" we will always come back home when world feels to harsh 
+
+💜 I LOVE YOU BITCH 💜
+        </p>
+
+        <!-- MUSIC BUTTON ADDED HERE -->
+        <div class="music-control" onclick="toggleMusic()">
+            🎵 Play / Pause Music
+        </div>
+
+        <div class="btn" onclick="prevPage()">← Back</div>
+
+    </div>
+</div>
+
+<script>
+let music = document.getElementById("bgMusic");
+let isPlaying = false;
+
+function toggleMusic() {
+    if (isPlaying) {
+        music.pause();
+    } else {
+        music.play();
+    }
+    isPlaying = !isPlaying;
+}
+
+function nextPage() {
+    let active = document.querySelector(".page.active");
+    active.classList.remove("active");
+    active.nextElementSibling.classList.add("active");
+}
+
+function prevPage() {
+    let active = document.querySelector(".page.active");
+    active.classList.remove("active");
+    active.previousElementSibling.classList.add("active");
+}
+</script>
+
+</body>
+</html>
